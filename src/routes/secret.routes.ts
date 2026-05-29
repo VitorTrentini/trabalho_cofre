@@ -10,11 +10,6 @@ import { authMiddleware } from "../middlewares/auth.middleware";
 const router = Router();
 
 router.post("/secrets", authMiddleware, createSecret);
-
-router.get(
-    "/secrets/:id",
-    authMiddleware,
-    getSecret
-);
+router.get("/secrets/:id", authMiddleware, getSecret);
 
 export default router;

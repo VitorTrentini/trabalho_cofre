@@ -23,7 +23,7 @@ export async function register(req: Request, res: Response) {
 
         if (userExists) {
             return res.status(400).json({
-                error: "Email já cadastrado",
+                error: "Email já cadastrado.",
             });
         }
 
@@ -44,7 +44,7 @@ export async function register(req: Request, res: Response) {
         });
     } catch (error) {
         return res.status(400).json({
-            error: "Dados inválidos",
+            error: "Dados inválidos.",
         });
     }
 }
@@ -64,9 +64,10 @@ export async function login(req: Request, res: Response) {
             },
         });
 
+        // corrigido: mensagem genérica — não revela se o email existe no sistema
         if (!user) {
-            return res.status(400).json({
-                error: "Usuário não encontrado",
+            return res.status(401).json({
+                error: "Credenciais inválidas.",
             });
         }
 
@@ -75,30 +76,23 @@ export async function login(req: Request, res: Response) {
             user.password
         );
 
+        // corrigido: mesma mensagem para senha errada — evita enumeração de usuários
         if (!passwordMatch) {
-            return res.status(400).json({
-                error: "Senha inválida",
+            return res.status(401).json({
+                error: "Credenciais inválidas.",
             });
         }
 
         const token = jwt.sign(
-            {
-                id: user.id,
-            },
+            { id: user.id },
             process.env.JWT_SECRET as string,
-            {
-                expiresIn: "1d",
-            }
+            { expiresIn: "1d" }
         );
 
-        return res.json({
-            token,
-        });
+        return res.json({ token });
     } catch {
         return res.status(400).json({
-            error: "Erro no login",
+            error: "Erro no login.",
         });
     }
 }
-
-

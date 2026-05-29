@@ -12,7 +12,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api", authRoutes);
-// app.use("/api", secretRoutes);
+app.use("/api", secretRoutes); // corrigido: linha estava comentada
 
 const PORT = process.env.PORT || 3000;
 

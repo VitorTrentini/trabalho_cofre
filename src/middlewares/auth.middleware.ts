@@ -18,7 +18,7 @@ export function authMiddleware(
 
   if (!authHeader) {
     return res.status(401).json({
-      error: "Token não fornecido",
+      error: "Token não fornecido.",
     });
   }
 
@@ -31,11 +31,10 @@ export function authMiddleware(
     ) as JwtPayload;
 
     req.user = decoded;
-
     next();
   } catch {
     return res.status(401).json({
-      error: "Token inválido",
+      error: "Token inválido.",
     });
   }
 }
